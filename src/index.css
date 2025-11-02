@@ -1,0 +1,118 @@
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* AbsManager Dark Glassmorphism Theme */
+    --background: 213 63% 7%;        /* #0B1220 */
+    --foreground: 0 0% 98%;          /* Near white */
+
+    --card: 220 26% 14%;             /* #1a2332 - Elevated surface */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 26% 14%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 186 92% 53%;          /* #22D3EE - Cyan accent */
+    --primary-foreground: 213 63% 7%;
+
+    --secondary: 271 76% 53%;        /* #9333EA - Purple accent */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 220 26% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 271 76% 53%;           /* Purple */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 26% 18%;           /* Subtle borders */
+    --input: 220 26% 18%;
+    --ring: 186 92% 53%;             /* Cyan ring */
+
+    --radius: 0.75rem;
+
+    /* Glassmorphism effects */
+    --glass-bg: 220 26% 14% / 0.6;
+    --glass-border: 0 0% 100% / 0.1;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(186 92% 53%), hsl(271 76% 53%));
+    --gradient-hero: linear-gradient(180deg, hsl(213 63% 7%), hsl(220 26% 14%));
+    
+    /* Shadows */
+    --shadow-glow-cyan: 0 0 40px hsl(186 92% 53% / 0.3);
+    --shadow-glow-purple: 0 0 40px hsl(271 76% 53% / 0.3);
+    --shadow-elevation: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Glassmorphism utility classes */
+  .glass {
+    background: rgba(26, 35, 50, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-strong {
+    background: rgba(26, 35, 50, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(186 92% 53%), hsl(271 76% 53%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow animations */
+  @keyframes glow-cyan {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(186 92% 53% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(186 92% 53% / 0.6);
+    }
+  }
+  
+  @keyframes glow-purple {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(271 76% 53% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(271 76% 53% / 0.6);
+    }
+  }
+  
+  .animate-glow-cyan {
+    animation: glow-cyan 3s ease-in-out infinite;
+  }
+  
+  .animate-glow-purple {
+    animation: glow-purple 3s ease-in-out infinite;
+  }
+}
